@@ -30,13 +30,15 @@
     menu.addEventListener('hidden.bs.collapse', function () { header.classList.remove('menu-open'); });
   }
 
-  // Botón "Leer más" de Servicios: despliega u oculta el detalle de las seis líneas
+  // Botón "Leer más" de Servicios: despliega u oculta el detalle de las siete líneas
   var toggle = document.getElementById('toggle-servicios');
   if (toggle) {
     toggle.addEventListener('click', function () {
       if (!window.bootstrap) return;
       var open = toggle.getAttribute('aria-expanded') !== 'true';
       toggle.setAttribute('aria-expanded', String(open));
+      var grid = document.getElementById('services-grid');
+      if (grid) grid.classList.toggle('is-open', open);
       toggle.getAttribute('aria-controls').split(' ').forEach(function (id) {
         var panel = document.getElementById(id);
         if (!panel) return;
