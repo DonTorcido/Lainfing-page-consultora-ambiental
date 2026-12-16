@@ -1330,10 +1330,14 @@ body:has(.lightbox[open]) {
   color: #D9E2DC;
   font-style: normal;
   line-height: 1.7;
+  overflow-wrap: anywhere; /* correos largos en pantallas angostas */
 }
 
-.footer-nav {
-  padding-top: .5rem;
+/* Marca centrada verticalmente respecto a las columnas laterales en escritorio */
+@media (min-width: 992px) {
+  .footer-brand {
+    align-self: center;
+  }
 }
 
 .site-footer p {
@@ -1366,25 +1370,6 @@ body:has(.lightbox[open]) {
 
 .footer-slogan {
   font-style: italic;
-}
-
-.social a {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.125rem;
-  color: var(--gold-400);
-  border: 1.5px solid rgba(216, 184, 80, .45);
-  transition: background-color .2s, color .2s;
-}
-
-.social a:hover {
-  background: var(--gold-500);
-  color: var(--green-900);
-  text-decoration: none;
 }
 
 .footer-bottom {
