@@ -35,3 +35,10 @@ assets/img/og-image.png
 Thumbs.db
 .vscode/
 .idea/
+
+# ---------- Excepciones: imágenes que usa el sitio publicado ----------
+# GitHub Pages solo publica lo que está en el repositorio: las imágenes optimizadas
+# del sitio deben subirse (los originales sin optimizar siguen excluidos arriba).
+!assets/img/*.webp
+!assets/img/galeria/*.webp
+!assets/img/og-image.jpg
