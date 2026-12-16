@@ -1,0 +1,70 @@
+# =========================================================
+# ECOPROT26 · configuración del servidor (Apache)
+# Funciona en la mayoría de los hostings compartidos de México (cPanel, Hostinger, etc.).
+# En otros servidores (Nginx, Netlify, Vercel) hay que trasladar estas reglas a su formato.
+# Requiere los módulos mod_headers, mod_expires, mod_deflate y mod_rewrite (activos casi siempre).
+# =========================================================
+
+# ---------- HTTPS obligatorio ----------
+# Descomentar cuando el dominio tenga certificado SSL (Let's Encrypt suele ser gratuito en el hosting)
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ---------- No publicar archivos de trabajo ----------
+# (og-image.jpg es la única excepción: es la imagen pública para redes y WhatsApp)
+<FilesMatch "^(?!og-image\.jpg$).*\.(jpe?g|JPE?G|heic|HEIC|docx?|odt|pdf|zip|md|py)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)(\.git|tools)(/|$) - [F,L]
+</IfModule>
+Options -Indexes
+
+# ---------- Compresión (HTML, CSS, JS, SVG, JSON, XML) ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/manifest+json application/xml image/svg+xml
+</IfModule>
+
+# ---------- Tipos de archivo ----------
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+# ---------- Caché ----------
+# CSS y JS se enlazan con ?v=N: al modificarlos, subir el número en el HTML para invalidar la caché.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|webp|svg|png|jpg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # ---------- Cabeceras de seguridad ----------
+  # El hash de script-src corresponde al único script en línea de las páginas:
+  #   <script>document.documentElement.classList.add('js');</script>
+  # Si se modifica ese script, hay que recalcular el hash o el sitio lo bloqueará.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set X-Frame-Options "DENY"
+  # Descomentar solo cuando HTTPS funcione en el dominio (y en sus subdominios)
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>

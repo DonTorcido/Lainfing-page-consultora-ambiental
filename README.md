@@ -5,8 +5,8 @@ Landing page que desarrollé para una consultora ambiental emergente en México.
 ## Tecnologías
 
 - HTML5 semántico
-- CSS3 con Bootstrap 5.3 (retícula, menú responsivo y componentes desplegables)
-- JavaScript sin dependencias adicionales
+- CSS3 con Bootstrap 5.3 recortado a las reglas que usa el sitio (≈5 KB comprimido en lugar de 31 KB)
+- JavaScript propio sin dependencias: menú móvil, desplegables, resaltado del menú, carrusel y visor de la galería
 - Fuentes e íconos alojados en el propio proyecto, sin servicios externos
 
 ## Características
@@ -26,16 +26,34 @@ La idea es dejar la página preparada para posicionarse orgánicamente; no es po
 
 ## Secciones
 
-Inicio · Nosotros · Principios · Servicios · Por qué elegirnos · Sectores · Presencia · Contacto (pie de página)
+Inicio · Nosotros · Principios · Servicios · Por qué elegirnos · Sectores · Galería · Presencia · Contacto (pie de página)
 
 ## Estructura
 
-    index.html          Página completa
+    index.html                 Página completa
     assets/css/         Estilos y sistema de diseño
     assets/js/          Interacciones
     assets/img/         Imágenes y logotipo
     assets/fonts/       Tipografías (Poppins e Inter)
-    assets/vendor/      Bootstrap
+    assets/vendor/      Bootstrap (original y versión recortada)
+    tools/              purge-bootstrap.py: regenera el CSS recortado de Bootstrap
+    .htaccess           Compresión, caché y cabeceras de seguridad (Apache)
     robots.txt          Indicaciones para buscadores
     sitemap.xml         Mapa del sitio con imágenes
     site.webmanifest    Nombre, colores e íconos para móviles
+
+## Mantenimiento
+
+- **Bootstrap recortado:** si se agregan clases de Bootstrap al HTML, ejecutar `python3 tools/purge-bootstrap.py` para regenerar `bootstrap.custom.min.css`.
+- **Caché:** CSS y JS se enlazan con `?v=N`. Al modificarlos, subir el número en `index.html`.
+- **Script en línea:** la política de seguridad (`.htaccess`) permite solo el script en línea actual mediante su hash. Si se modifica, hay que recalcular el hash.
+
+## Pendientes antes de publicar
+
+- Contratar el dominio y reemplazar `www.ecoprot26.mx` (provisional) en `index.html`, `sitemap.xml` y `robots.txt`.
+- Aviso de privacidad: hay un borrador en `../borradores/aviso-de-privacidad.html` (fuera del proyecto). Completar los datos `[REEMPLAZAR]`, que el cliente lo revise y luego reactivarlo (instrucciones dentro del archivo).
+- Activar HTTPS en el hosting y descomentar la redirección y HSTS en `.htaccess`.
+- Subir solo los archivos del sitio: las fotos originales están fuera del proyecto (`../fotos-originales-galeria/`).
+- Crear el perfil de Google Business y, cuando existan, agregar redes sociales (`sameAs` en el JSON-LD).
+- Con un dominio propio, cambiar los correos de Gmail/Outlook por `contacto@dominio`.
+

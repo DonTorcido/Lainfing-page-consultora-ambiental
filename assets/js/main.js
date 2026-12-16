@@ -22,33 +22,142 @@
 
   onScroll();
 
-  // Menú móvil: se cierra al elegir una opción
+  // Desplegables (menú móvil y detalle de servicios).
+  // Sustituye al plugin Collapse de Bootstrap: usa sus mismas clases
+  // (.collapse, .collapsing, .show, .collapsed) y su marcado data-bs-toggle="collapse".
+  var DURATION = 350;
+
+  var setTriggers = function (panel, open) {
+    document.querySelectorAll('[data-bs-toggle="collapse"][aria-controls="' + panel.id + '"]').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.classList.toggle('collapsed', !open);
+    });
+  };
+
+  var toggleCollapse = function (panel, open) {
+    var isOpen = panel.classList.contains('show');
+
+    if (open === undefined) {
+      open = !isOpen;
+    }
+
+    if (open === isOpen || panel.classList.contains('collapsing')) {
+      return;
+    }
+
+    setTriggers(panel, open);
+    panel.dispatchEvent(new CustomEvent(open ? 'collapse:show' : 'collapse:hide'));
+
+    var done = function () {
+      panel.classList.remove('collapsing');
+      panel.classList.add('collapse');
+      panel.classList.toggle('show', open);
+      panel.style.height = '';
+      panel.dispatchEvent(new CustomEvent(open ? 'collapse:shown' : 'collapse:hidden'));
+    };
+
+    if (reduceMotion) {
+      done();
+      return;
+    }
+
+    // Anima la altura entre 0 y la del contenido
+    var from = open ? 0 : panel.getBoundingClientRect().height;
+    panel.classList.remove('collapse', 'show');
+    panel.classList.add('collapsing');
+    panel.style.height = from + 'px';
+    panel.getBoundingClientRect(); // fuerza el reflujo antes de animar
+    panel.style.height = (open ? panel.scrollHeight : 0) + 'px';
+    window.setTimeout(done, DURATION);
+  };
+
+  document.querySelectorAll('[data-bs-toggle="collapse"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+
+      if (panel) {
+        toggleCollapse(panel);
+      }
+    });
+  });
+
+  // Menú móvil: se cierra al elegir una opción o con Esc;
+  // el encabezado tiene fondo sólido mientras está abierto
   var menu = document.getElementById('menu');
 
   if (menu) {
     menu.addEventListener('click', function (e) {
-      var isLink = e.target.closest('.nav-link');
-      var isOpen = menu.classList.contains('show');
-
-      if (isLink && isOpen && window.bootstrap) {
-        window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      if (e.target.closest('.nav-link') && menu.classList.contains('show')) {
+        toggleCollapse(menu, false);
       }
     });
-  }
 
-  // Fondo sólido del encabezado mientras el menú móvil está abierto
-  if (menu && header) {
-    menu.addEventListener('show.bs.collapse', function () {
-      header.classList.add('menu-open');
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('show')) {
+        toggleCollapse(menu, false);
+        document.querySelector('[aria-controls="menu"]').focus();
+      }
     });
 
-    menu.addEventListener('hidden.bs.collapse', function () {
-      header.classList.remove('menu-open');
-    });
+    if (header) {
+      menu.addEventListener('collapse:show', function () {
+        header.classList.add('menu-open');
+      });
+
+      menu.addEventListener('collapse:hidden', function () {
+        header.classList.remove('menu-open');
+      });
+    }
   }
 
-  // Servicios: cada tarjeta despliega su detalle con el plugin Collapse de Bootstrap
-  // (data-bs-toggle="collapse"), que también sincroniza aria-expanded en su botón.
+  // Menú: resalta la sección visible (sustituye a Scrollspy de Bootstrap)
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#menu .nav-link[href^="#"]'));
+  var spyTargets = navLinks.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
+  });
+
+  var updateSpy = function () {
+    var offset = (header ? header.offsetHeight : 0) + 24;
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    var current = -1;
+
+    spyTargets.forEach(function (section, i) {
+      if (section && section.getBoundingClientRect().top <= offset) {
+        current = i;
+      }
+    });
+
+    if (atBottom) {
+      current = spyTargets.length - 1;
+    }
+
+    navLinks.forEach(function (link, i) {
+      var active = i === current;
+      link.classList.toggle('active', active);
+
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  var spyTicking = false;
+
+  window.addEventListener('scroll', function () {
+    if (!spyTicking) {
+      spyTicking = true;
+      window.requestAnimationFrame(function () {
+        updateSpy();
+        spyTicking = false;
+      });
+    }
+  }, {
+    passive: true
+  });
+
+  updateSpy();
 
   // Animación de entrada al hacer scroll
   var items = document.querySelectorAll('.reveal');

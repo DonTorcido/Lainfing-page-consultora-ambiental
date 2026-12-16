@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.ecoprot26.mx/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://www.ecoprot26.mx/assets/img/presa-canadas-vegetacion.webp</image:loc>
     </image:image>
@@ -19,6 +19,54 @@
     </image:image>
     <image:image>
       <image:loc>https://www.ecoprot26.mx/assets/img/supervision-ambiental-reforestacion.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/reforestacion-plantacion-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/aguililla-monitoreo-aves-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/rescate-lagartija-espinosa-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/mosquero-cardenal-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/registro-excretas-vernier-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/humedal-aves-acuaticas-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/rescate-culebra-manejo-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/lagartija-espinosa-roca-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/cuitlacoche-nopal-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/aves-acuaticas-presa-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/recorrido-campo-vegetacion-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/rana-arboricola-roca-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/ave-cactus-organo-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/zambullidor-presa-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/registro-excretas-suelo-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ecoprot26.mx/assets/img/galeria/lagartija-roca-monitoreo-1600.webp</image:loc>
     </image:image>
   </url>
 </urlset>

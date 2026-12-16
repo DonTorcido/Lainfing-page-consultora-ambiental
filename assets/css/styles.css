@@ -104,6 +104,8 @@
 }
 
 /* ---------- Base ---------- */
+/* Los efectos :hover van dentro de @media (hover: hover): en pantallas táctiles el navegador
+   deja el elemento en hover tras tocarlo y el efecto se quedaba "pegado". */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
@@ -154,10 +156,18 @@ img {
   vertical-align: -0.125em;
 }
 
+/* Indicador de foco (WCAG 1.4.11, mínimo 3:1):
+   verde sobre fondos claros (7.6:1 en blanco, 6.9:1 en arena);
+   dorado claro sobre fondos verdes oscuros (6.5:1). */
 :focus-visible {
-  outline: 3px solid var(--gold-500);
+  outline: 3px solid var(--green-700);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+.site-footer :focus-visible,
+.lightbox :focus-visible {
+  outline-color: var(--gold-400);
 }
 
 .skip-link {
@@ -281,13 +291,22 @@ img {
   border: 2px solid var(--gold-500);
 }
 
-.btn-gold:hover,
 .btn-gold:focus-visible {
   background: var(--gold-400);
   border-color: var(--gold-400);
   color: var(--green-900);
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(168, 133, 26, .3);
+}
+
+@media (hover: hover) {
+  .btn-gold:hover {
+    background: var(--gold-400);
+    border-color: var(--gold-400);
+    color: var(--green-900);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(168, 133, 26, .3);
+}
 }
 
 .btn-gold:active {
@@ -303,18 +322,36 @@ img {
   border: 2px solid var(--green-700);
 }
 
-.btn-outline-green:hover,
 .btn-outline-green:focus-visible {
   background: var(--green-700);
   color: #fff;
 }
 
-.btn-outline-light {
-  border-width: 2px;
+@media (hover: hover) {
+  .btn-outline-green:hover {
+    background: var(--green-700);
+    color: #fff;
+}
 }
 
-.btn-outline-light:hover {
+.btn-outline-light {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, .8);
+}
+
+.btn-outline-light:focus-visible {
+  background: #fff;
+  border-color: #fff;
   color: var(--green-900);
+}
+
+@media (hover: hover) {
+  .btn-outline-light:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--green-900);
+}
 }
 
 /* ---------- Encabezado ---------- */
@@ -378,9 +415,11 @@ img {
   position: relative;
 }
 
-.navbar-nav .nav-link:hover {
-  color: var(--green-700);
-  background: var(--green-100);
+@media (hover: hover) {
+  .navbar-nav .nav-link:hover {
+    color: var(--green-700);
+    background: var(--green-100);
+}
 }
 
 .navbar-nav .nav-link.active {
@@ -567,6 +606,19 @@ img {
   }
 }
 
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 575.98px) {
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
 /* ---------- 03 Principios ---------- */
 .principle {
   display: flex;
@@ -716,8 +768,10 @@ img {
   transition: color .2s;
 }
 
-.service__toggle:hover {
-  color: var(--green-900);
+@media (hover: hover) {
+  .service__toggle:hover {
+    color: var(--green-900);
+}
 }
 
 .service__toggle:focus-visible {
@@ -748,9 +802,14 @@ img {
   transition: transform .3s, background-color .2s;
 }
 
-.service__toggle:hover .service__chev,
 .service__toggle[aria-expanded="true"] .service__chev {
   background: var(--gold-500);
+}
+
+@media (hover: hover) {
+  .service__toggle:hover .service__chev {
+    background: var(--gold-500);
+}
 }
 
 .service__toggle[aria-expanded="true"] .service__chev {
@@ -1004,10 +1063,21 @@ html:not(.js) .gallery__track {
   background: var(--green-100);
 }
 
-/* El contenedor recorta lo que sobresale: el foco se dibuja hacia dentro */
+/* El carrusel recorta lo que sobresale: el foco se dibuja dentro de la foto,
+   con anillo doble (verde + blanco) para que se vea sobre cualquier imagen */
+.gallery__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .gallery__link:focus-visible {
-  outline-offset: -4px;
-  border-radius: var(--radius) var(--radius) 0 0;
+  outline: none;
+}
+
+.gallery__link:focus-visible::after {
+  box-shadow: inset 0 0 0 3px var(--green-900), inset 0 0 0 6px #fff;
 }
 
 .gallery__img {
@@ -1036,15 +1106,26 @@ html:not(.js) .gallery__track {
   transition: opacity .25s ease, transform .25s ease;
 }
 
-.gallery__link:hover .gallery__img,
 .gallery__link:focus-visible .gallery__img {
   transform: scale(1.04);
 }
 
-.gallery__link:hover .gallery__zoom,
+@media (hover: hover) {
+  .gallery__link:hover .gallery__img {
+    transform: scale(1.04);
+}
+}
+
 .gallery__link:focus-visible .gallery__zoom {
   opacity: 1;
   transform: none;
+}
+
+@media (hover: hover) {
+  .gallery__link:hover .gallery__zoom {
+    opacity: 1;
+    transform: none;
+}
 }
 
 /* En pantallas táctiles no hay hover: el ícono queda visible como pista */
@@ -1116,9 +1197,11 @@ html:not(.js) .gallery__controls {
   border: 2px solid var(--green-700);
 }
 
-.gallery__btn:hover:not(:disabled) {
-  color: #fff;
-  background: var(--green-700);
+@media (hover: hover) {
+  .gallery__btn:hover:not(:disabled) {
+    color: #fff;
+    background: var(--green-700);
+}
 }
 
 .gallery__btn:focus-visible,
@@ -1234,9 +1317,11 @@ body:has(.lightbox[open]) {
   border: 0;
 }
 
-.lightbox__close:hover,
-.lightbox__nav:hover {
-  background: rgba(255, 255, 255, .28);
+@media (hover: hover) {
+  .lightbox__close:hover,
+  .lightbox__nav:hover {
+    background: rgba(255, 255, 255, .28);
+}
 }
 
 .lightbox__close {
@@ -1349,10 +1434,12 @@ body:has(.lightbox[open]) {
   text-decoration: none;
 }
 
-.site-footer a:hover {
-  color: var(--gold-400);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .site-footer a:hover {
+    color: var(--gold-400);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 }
 
 .footer-brand img {
@@ -1409,7 +1496,6 @@ body:has(.lightbox[open]) {
   transition: background-color .2s, transform .2s, box-shadow .2s;
 }
 
-.whatsapp-float:hover,
 .whatsapp-float:focus-visible {
   background: var(--green-900);
   color: #fff;
@@ -1417,8 +1503,19 @@ body:has(.lightbox[open]) {
   box-shadow: 0 10px 28px rgba(14, 59, 44, .22);
 }
 
+@media (hover: hover) {
+  .whatsapp-float:hover {
+    background: var(--green-900);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(14, 59, 44, .22);
+}
+}
+
 .whatsapp-float:focus-visible {
   border-radius: 50%;
+  outline-color: var(--green-900);
+  box-shadow: 0 0 0 3px #fff;
 }
 
 .whatsapp-float:active {
